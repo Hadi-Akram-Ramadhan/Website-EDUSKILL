@@ -172,12 +172,12 @@
 
                 <div>
                     <label style="display: block; font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 6px;">Nama Lengkap (Tanpa Angka/Simbol)</label>
-                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required pattern="[a-zA-Z\s]+" title="Nama hanya boleh berisi huruf dan spasi" style="width: 100%; padding: 10px 14px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 14px; font-weight: 600; outline: none; box-sizing: border-box;">
+                    <input type="text" name="name" value="{{ old('name', $user->name) }}" maxlength="100" required pattern="[a-zA-Z\s]+" title="Nama hanya boleh berisi huruf dan spasi" style="width: 100%; padding: 10px 14px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 14px; font-weight: 600; outline: none; box-sizing: border-box;">
                 </div>
 
                 <div>
-                    <label style="display: block; font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 6px;">NIS (Opsional)</label>
-                    <input type="text" name="nis_nim" value="{{ old('nis_nim', $user->nis_nim) }}" placeholder="Contoh: 202409001" style="width: 100%; padding: 10px 14px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 14px; font-weight: 600; outline: none; box-sizing: border-box;">
+                    <label style="display: block; font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 6px;">NIS (Maks. 10 Karakter, Opsional)</label>
+                    <input type="text" name="nis_nim" value="{{ old('nis_nim', $user->nis_nim) }}" maxlength="10" placeholder="Contoh: 202409001" style="width: 100%; padding: 10px 14px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 14px; font-weight: 600; outline: none; box-sizing: border-box;">
                 </div>
 
                 <div class="profile-form-grid-button">

@@ -25,9 +25,9 @@ class ProfileController extends BaseApiController
         $user = $request->user();
 
         $validator = Validator::make($request->all(), [
-            'name' => 'sometimes|string|regex:/^[a-zA-Z\s]+$/|max:255',
-            'nis_nim' => ['sometimes', 'nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:30', Rule::unique('users', 'nis_nim')->ignore($user->id)],
-            'avatar' => 'sometimes|nullable|string',
+            'name' => 'sometimes|string|regex:/^[a-zA-Z\s]+$/|max:100',
+            'nis_nim' => ['sometimes', 'nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:10', Rule::unique('users', 'nis_nim')->ignore($user->id)],
+            'avatar' => 'sometimes|nullable|string|max:255',
         ], [
             'name.regex' => 'Nama pengguna hanya boleh berisi huruf dan spasi (tidak boleh mengandung angka atau simbol).',
             'nis_nim.regex' => 'Format NIS tidak valid.',

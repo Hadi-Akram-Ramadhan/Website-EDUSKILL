@@ -55,11 +55,11 @@ class AdminCourseController extends Controller
     {
         $validated = $request->validate([
             'mentor_id' => 'required|exists:users,id',
-            'title' => 'required|string|max:255',
+            'title' => 'required|string|max:150',
             'category' => 'required|string|max:100',
             'level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced'])],
             'description' => 'nullable|string',
-            'target_audience' => 'nullable|string|max:255',
+            'target_audience' => 'nullable|string|max:100',
             'thumbnail' => 'nullable|url|max:500',
             'is_published' => 'nullable|boolean',
             'is_upcoming' => 'nullable|boolean',
@@ -101,11 +101,11 @@ class AdminCourseController extends Controller
     {
         $validated = $request->validate([
             'mentor_id' => 'required|exists:users,id',
-            'title' => 'required|string|max:255',
+            'title' => 'required|string|max:150',
             'category' => 'required|string|max:100',
             'level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced'])],
             'description' => 'nullable|string',
-            'target_audience' => 'nullable|string|max:255',
+            'target_audience' => 'nullable|string|max:100',
             'thumbnail' => 'nullable|url|max:500',
             'is_published' => 'nullable|boolean',
             'is_upcoming' => 'nullable|boolean',

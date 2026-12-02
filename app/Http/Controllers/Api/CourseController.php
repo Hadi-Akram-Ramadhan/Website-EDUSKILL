@@ -14,7 +14,7 @@ class CourseController extends BaseApiController
      */
     public function index(Request $request): JsonResponse
     {
-        $user = $request->user();
+        $user = $request->user('sanctum') ?? $request->user();
 
         $courses = Course::with(['mentor:id,name,avatar'])
             ->where('is_published', true)
@@ -56,7 +56,7 @@ class CourseController extends BaseApiController
      */
     public function show($id, Request $request): JsonResponse
     {
-        $user = $request->user();
+        $user = $request->user('sanctum') ?? $request->user();
 
         $course = Course::with([
             'mentor:id,name,avatar',

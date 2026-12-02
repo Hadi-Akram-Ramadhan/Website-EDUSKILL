@@ -17,6 +17,10 @@ Route::prefix('v1')->group(function () {
     Route::get('/leaderboard', [LeaderboardController::class, 'index']);
     Route::get('/certificates/verify/{cert_code}', [CertificateApiController::class, 'show']);
 
+    // Public Courses & Roadmap (Enriched with user progress if Sanctum token is present)
+    Route::get('/courses', [CourseController::class, 'index']);
+    Route::get('/courses/{id}', [CourseController::class, 'show']);
+
     // Protected Routes (Flutter Mobile & Web Auth)
     Route::middleware('auth:sanctum')->group(function () {
         // User & Profile
@@ -25,10 +29,6 @@ Route::prefix('v1')->group(function () {
         Route::put('/profile', [ProfileController::class, 'updateProfile']);
         Route::post('/profile/refill-hearts', [ProfileController::class, 'refillHearts']);
         Route::get('/profile/badges', [ProfileController::class, 'getBadges']);
-
-        // Courses & Roadmap
-        Route::get('/courses', [CourseController::class, 'index']);
-        Route::get('/courses/{id}', [CourseController::class, 'show']);
 
         // Lessons & Interactive Coding Exercises
         Route::get('/lessons/{id}', [LessonController::class, 'show']);

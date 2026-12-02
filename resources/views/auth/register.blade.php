@@ -161,17 +161,17 @@
             @csrf
             <div class="input-group">
                 <label>Nama Lengkap (Tanpa Angka / Simbol)</label>
-                <input type="text" name="name" value="{{ old('name') }}" class="input-field" placeholder="Contoh: Ahmad Subagyo" required autofocus pattern="[a-zA-Z\s]+" title="Nama hanya boleh berisi huruf dan spasi">
+                <input type="text" name="name" value="{{ old('name') }}" class="input-field" placeholder="Contoh: Ahmad Subagyo" maxlength="100" required autofocus pattern="[a-zA-Z\s]+" title="Nama hanya boleh berisi huruf dan spasi">
             </div>
 
             <div class="input-group">
-                <label>NIS <span style="font-weight: 500; font-size: 11px; text-transform: none; color: var(--text-muted);">(Nomor Induk Siswa - Opsional)</span></label>
-                <input type="text" name="nis_nim" value="{{ old('nis_nim') }}" class="input-field" placeholder="Contoh: 202409001">
+                <label>NIS <span style="font-weight: 500; font-size: 11px; text-transform: none; color: var(--text-muted);">(Nomor Induk Siswa - Maks. 10 Karakter, Opsional)</span></label>
+                <input type="text" name="nis_nim" value="{{ old('nis_nim') }}" class="input-field" placeholder="Contoh: 202409001" maxlength="10">
             </div>
 
             <div class="input-group">
                 <label>Email</label>
-                <input type="email" name="email" value="{{ old('email') }}" class="input-field" placeholder="email@sekolah.sch.id" required>
+                <input type="email" name="email" value="{{ old('email') }}" class="input-field" placeholder="email@sekolah.sch.id" maxlength="150" required>
             </div>
 
             <div class="input-group">

@@ -83,8 +83,8 @@ class ProfileWebController extends Controller
         $user = Auth::user();
 
         $validated = $request->validate([
-            'name' => ['required', 'string', 'regex:/^[a-zA-Z\s]+$/', 'max:255'],
-            'nis_nim' => ['nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:30', Rule::unique('users', 'nis_nim')->ignore($user->id)],
+            'name' => ['required', 'string', 'regex:/^[a-zA-Z\s]+$/', 'max:100'],
+            'nis_nim' => ['nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:10', Rule::unique('users', 'nis_nim')->ignore($user->id)],
         ], [
             'name.regex' => 'Nama pengguna hanya boleh berisi huruf dan spasi (tidak boleh mengandung angka atau simbol).',
             'nis_nim.regex' => 'Format NIS tidak valid.',
