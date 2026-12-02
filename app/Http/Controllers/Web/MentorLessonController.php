@@ -54,7 +54,7 @@ class MentorLessonController extends Controller
             'title' => [
                 'required',
                 'string',
-                'max:255',
+                'max:120',
                 Rule::unique('units', 'title')->where(fn ($q) => $q->where('course_id', $course->id)),
             ],
             'description' => 'nullable|string|max:500',
@@ -105,7 +105,7 @@ class MentorLessonController extends Controller
             'title' => [
                 'required',
                 'string',
-                'max:255',
+                'max:120',
                 Rule::unique('lessons', 'title')->where(fn ($q) => $q->where('unit_id', $unit->id)),
             ],
             'description' => 'nullable|string|max:500',

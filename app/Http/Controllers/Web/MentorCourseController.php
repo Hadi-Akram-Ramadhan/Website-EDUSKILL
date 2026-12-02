@@ -48,11 +48,11 @@ class MentorCourseController extends Controller
         $user = Auth::user();
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255', 'unique:courses,title'],
+            'title' => ['required', 'string', 'max:150', 'unique:courses,title'],
             'category' => 'required|string|max:100',
             'level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced'])],
             'description' => 'nullable|string',
-            'target_audience' => 'nullable|string|max:255',
+            'target_audience' => 'nullable|string|max:100',
             'thumbnail' => 'nullable|url|max:500',
             'is_published' => 'nullable|boolean',
             'is_upcoming' => 'nullable|boolean',
@@ -106,11 +106,11 @@ class MentorCourseController extends Controller
         }
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255', Rule::unique('courses', 'title')->ignore($course->id)],
+            'title' => ['required', 'string', 'max:150', Rule::unique('courses', 'title')->ignore($course->id)],
             'category' => 'required|string|max:100',
             'level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced'])],
             'description' => 'nullable|string',
-            'target_audience' => 'nullable|string|max:255',
+            'target_audience' => 'nullable|string|max:100',
             'thumbnail' => 'nullable|url|max:500',
             'is_published' => 'nullable|boolean',
             'is_upcoming' => 'nullable|boolean',

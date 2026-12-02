@@ -58,9 +58,9 @@ class AdminUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'regex:/^[a-zA-Z\s]+$/', 'max:255'],
-            'nis_nim' => ['nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:30', 'unique:users,nis_nim'],
-            'email' => 'required|email|unique:users,email|max:255',
+            'name' => ['required', 'string', 'regex:/^[a-zA-Z\s]+$/', 'max:100'],
+            'nis_nim' => ['nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:10', 'unique:users,nis_nim'],
+            'email' => 'required|email|unique:users,email|max:150',
             'password' => 'required|string|min:6',
             'role' => ['required', Rule::in(['siswa', 'guru', 'super_admin'])],
             'xp' => 'nullable|integer|min:0',
@@ -106,9 +106,9 @@ class AdminUserController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'regex:/^[a-zA-Z\s]+$/', 'max:255'],
-            'nis_nim' => ['nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:30', Rule::unique('users', 'nis_nim')->ignore($user->id)],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'name' => ['required', 'string', 'regex:/^[a-zA-Z\s]+$/', 'max:100'],
+            'nis_nim' => ['nullable', 'string', 'regex:/^[0-9A-Za-z\/\-\.]+$/', 'max:10', Rule::unique('users', 'nis_nim')->ignore($user->id)],
+            'email' => ['required', 'email', 'max:150', Rule::unique('users')->ignore($user->id)],
             'password' => 'nullable|string|min:6',
             'role' => ['required', Rule::in(['siswa', 'guru', 'super_admin'])],
             'xp' => 'nullable|integer|min:0',
